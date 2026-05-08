@@ -11,7 +11,19 @@ class TransactionController extends Controller
     public function index()
     {
         $transactions = Transaction::all();
+        // 収入・支出・合計
+        $total_balance = 0;
+        $total_income = 0;
+        $total_expens = 0;
+        foreach ($transactions as $t) {
+            if ($t->type === 'income') {
+                $total_income += $t->amount;
+            } else {
+                $total_expens += $t->amount;
+            }
+        }
+        $total_balance = $total_income - $total_expens;
 
-        return view('index', compact('transactions'));
+        return view('index', compact('transactions', 'total_income', 'total_expens','total_balance' ));
     }
 }
