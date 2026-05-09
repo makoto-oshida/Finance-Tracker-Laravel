@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
+use PhpParser\Node\Expr\New_;
 
 class TransactionController extends Controller
 {
@@ -24,6 +25,30 @@ class TransactionController extends Controller
         }
         $total_balance = $total_income - $total_expens;
 
-        return view('index', compact('transactions', 'total_income', 'total_expens','total_balance' ));
+        return view('index', compact('transactions', 'total_income', 'total_expens', 'total_balance'));
+    }
+
+    public function create()
+    {
+
+        return view('create');
+    }
+
+    public function store(Request $request) 
+    {
+        $request->validate([
+            'date'=>'required',
+            'category'=>'required|max:50',
+            'type'=>'required|in:income,expense',
+            'amount'=>'required|integer|min:1',
+        ]);
+
+        Transaction::create([
+            'date'=>$request->date,
+            'category' => $request->category,
+            'type' => $request->type,
+            'amount' => $request->amount,
+        ]);
+        return redirect()->route('transactions.index');
     }
 }
