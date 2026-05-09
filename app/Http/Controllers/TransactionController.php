@@ -36,6 +36,13 @@ class TransactionController extends Controller
 
     public function store(Request $request) 
     {
+        $request->validate([
+            'date'=>'required',
+            'category'=>'required|max:50',
+            'type'=>'required|in:income,expense',
+            'amount'=>'required|integer|min:1',
+        ]);
+
         Transaction::create([
             'date'=>$request->date,
             'category' => $request->category,
