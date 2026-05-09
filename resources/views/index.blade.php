@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Finance-Tracker</title>
+</head>
+
+<body>
+    <div class="balance">
+        <p class="total-income">収入&nbsp;{{ $total_income }}</p>
+        <p class="total-expense">支出&nbsp;{{ $total_expens }}</p>
+        <p class="total">合計&nbsp;{{ $total_balance }}</p>
+    </div>
+    <div class="transaction-list">
+        <table>
+            <tr>
+                <th>date</th>
+                <th>category</th>
+                <th>income</th>
+                <th>expense</th>
+
+            </tr>
+            @foreach ($transactions as $t)
+                <tr>
+                    <td>{{ $t->date }}</td>
+                    <td>{{ $t->category }}</td>
+
+                    @if ($t->type === 'income')
+                        <td>{{ $t->amount }}</td>
+                        <td></td>
+                    @else
+                        <td></td>
+                        <td>{{ $t->amount }}</td>
+                    @endif
+                </tr>
+            @endforeach
+
+        </table>
+    </div>
+</body>
+
+
+</html>
+
+
