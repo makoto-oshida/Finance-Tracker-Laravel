@@ -14,6 +14,9 @@
         <p class="total-expense">支出&nbsp;{{ $total_expens }}</p>
         <p class="total">合計&nbsp;{{ $total_balance }}</p>
     </div>
+    <div class="create">
+        <a href="{{ route('transactions.create') }}">＋取引追加</a>
+    </div>
     <div class="transaction-list">
         <table>
             <tr>
