@@ -41,6 +41,13 @@
                     <td>
                         <a href="{{ route('transactions.edit', $t->id) }}">edit</a>
                     </td>
+                    <td>
+                        <form method="POST" action=" {{ route('transactions.destroy', $t->id) }} ">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">delete</button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
 

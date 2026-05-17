@@ -34,17 +34,17 @@ class TransactionController extends Controller
         return view('create');
     }
     //登録処理
-    public function store(Request $request) 
+    public function store(Request $request)
     {
         $request->validate([
-            'date'=>'required',
-            'category'=>'required|max:50',
-            'type'=>'required|in:income,expense',
-            'amount'=>'required|integer|min:1',
+            'date' => 'required',
+            'category' => 'required|max:50',
+            'type' => 'required|in:income,expense',
+            'amount' => 'required|integer|min:1',
         ]);
 
         Transaction::create([
-            'date'=>$request->date,
+            'date' => $request->date,
             'category' => $request->category,
             'type' => $request->type,
             'amount' => $request->amount,
@@ -55,20 +55,19 @@ class TransactionController extends Controller
     public function edit(Transaction $transaction)
     {
         return view('edit', compact('transaction'));
-
     }
 
     //編集処理
     public function update(Request $request, Transaction $transaction)
     {
 
-     $request->validate([
-            'date'=>'required',
-            'category'=>'required|max:50',
-            'type'=>'required|in:income,expense',
-            'amount'=>'required|integer|min:1',
+        $request->validate([
+            'date' => 'required',
+            'category' => 'required|max:50',
+            'type' => 'required|in:income,expense',
+            'amount' => 'required|integer|min:1',
         ]);
-        
+
         $transaction->date = $request->date;
         $transaction->category = $request->category;
         $transaction->type = $request->type;
@@ -77,7 +76,11 @@ class TransactionController extends Controller
         $transaction->save();
 
         return redirect()->route('transactions.index');
-
     }
 
+    public function destroy(Transaction $transaction ) 
+    {
+        $transaction->delete();
+        return redirect()->route('transactions.index');
+    }
 }
