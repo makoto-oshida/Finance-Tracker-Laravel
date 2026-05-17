@@ -27,13 +27,13 @@ class TransactionController extends Controller
 
         return view('index', compact('transactions', 'total_income', 'total_expens', 'total_balance'));
     }
-
+    //登録画面
     public function create()
     {
 
         return view('create');
     }
-
+    //登録処理
     public function store(Request $request) 
     {
         $request->validate([
@@ -51,4 +51,33 @@ class TransactionController extends Controller
         ]);
         return redirect()->route('transactions.index');
     }
+    //編集画面
+    public function edit(Transaction $transaction)
+    {
+        return view('edit', compact('transaction'));
+
+    }
+
+    //編集処理
+    public function update(Request $request, Transaction $transaction)
+    {
+
+     $request->validate([
+            'date'=>'required',
+            'category'=>'required|max:50',
+            'type'=>'required|in:income,expense',
+            'amount'=>'required|integer|min:1',
+        ]);
+        
+        $transaction->date = $request->date;
+        $transaction->category = $request->category;
+        $transaction->type = $request->type;
+        $transaction->amount = $request->amount;
+
+        $transaction->save();
+
+        return redirect()->route('transactions.index');
+
+    }
+
 }
