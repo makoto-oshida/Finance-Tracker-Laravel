@@ -38,6 +38,9 @@
                         <td></td>
                         <td>{{ $t->amount }}</td>
                     @endif
+                    <td>
+                        <a href="{{ route('transactions.edit', $t->id) }}">edit</a>
+                    </td>
                 </tr>
             @endforeach
 
@@ -47,5 +50,3 @@
 
 
 </html>
-
-
