@@ -42,7 +42,7 @@
                         <a href="{{ route('transactions.edit', $t->id) }}">edit</a>
                     </td>
                     <td>
-                        <form method="POST" action=" {{ route('transactions.destroy', $t->id) }} ">
+                        <form method="POST" action=" {{ route('transactions.destroy', $t->id) }} " onsubmit="return confirm('本当に消去しますか？')">
                             @csrf
                             @method('DELETE')
                             <button type="submit">delete</button>
