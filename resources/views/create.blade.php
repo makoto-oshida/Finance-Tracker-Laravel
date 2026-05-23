@@ -33,7 +33,7 @@
                 <input type="radio" id="income" name="type"
                     value="income" {{ old('type') === 'income' ? 'checked' : '' }}>
             </label>
-            <label for="income">支出
+            <label for="expense">支出
                 <input type="radio" id="income" name="type"
                     value="expense" {{ old('type') === 'expense' ? 'checked' : '' }}>
             </label>
