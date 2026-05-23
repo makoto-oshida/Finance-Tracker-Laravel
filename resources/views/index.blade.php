@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Finance-Tracker</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
+    <main class="page">
     <div class="balance">
         <p class="total-income">収入&nbsp;{{ $total_income }}</p>
         <p class="total-expense">支出&nbsp;{{ $total_expens }}</p>
@@ -24,6 +26,8 @@
                 <th>category</th>
                 <th>income</th>
                 <th>expense</th>
+                <th>edit</th>
+                <th>delete</th>
 
             </tr>
             @foreach ($transactions as $t)
@@ -39,7 +43,7 @@
                         <td>{{ $t->amount }}</td>
                     @endif
                     <td>
-                        <a href="{{ route('transactions.edit', $t->id) }}">edit</a>
+                        <a class="button edit-button" href="{{ route('transactions.edit', $t->id) }}">edit</a>
                     </td>
                     <td>
                         <form method="POST" action=" {{ route('transactions.destroy', $t->id) }} " onsubmit="return confirm('本当に消去しますか？')">
@@ -53,6 +57,7 @@
 
         </table>
     </div>
+    </main>
 </body>
 
 

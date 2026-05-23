@@ -1,0 +1,172 @@
+
+
+:root {
+    --green-50: #f0fdf4;
+    --green-100: #dcfce7;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+    --green-800: #166534;
+    --slate-100: #f1f5f9;
+    --slate-700: #334155;
+    --slate-900: #0f172a;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    background: linear-gradient(180deg, var(--green-50), var(--white));
+    color: var(--slate-900);
+    font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+.page {
+    width: min(960px, 100%);
+    margin: 0 auto;
+}
+
+.balance {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.balance p {
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--green-100);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--slate-700);
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(22, 101, 52, 0.08);
+}
+
+.total-income {
+    border-left: 6px solid var(--green-600);
+}
+
+.total-expense {
+    border-left: 6px solid #ef4444;
+}
+
+.total {
+    border-left: 6px solid var(--green-800);
+}
+
+.create {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+a,
+button {
+    font: inherit;
+}
+
+.button,
+.create a,
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    min-height: 36px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover,
+button[type="submit"]:hover {
+    transform: translateY(-1px);
+}
+
+.create a,
+.edit-button {
+    background: var(--green-600);
+    color: var(--white);
+}
+
+.create a:hover,
+.edit-button:hover {
+    background: var(--green-700);
+}
+
+button[type="submit"] {
+    background: var(--slate-100);
+    color: var(--slate-700);
+}
+
+button[type="submit"]:hover {
+    background: #e2e8f0;
+}
+
+.transaction-list {
+    overflow-x: auto;
+    border: 1px solid var(--green-100);
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 0 16px 36px rgba(22, 101, 52, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--green-100);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: var(--green-600);
+    color: var(--white);
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+tr:hover {
+    background: var(--green-50);
+}
+
+td:nth-child(3),
+td:nth-child(4) {
+    text-align: right;
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .balance {
+        grid-template-columns: 1fr;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+}
