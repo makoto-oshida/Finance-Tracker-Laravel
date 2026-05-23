@@ -14,7 +14,7 @@
 
         <div>
             <label for="date">日付
-                <input type="date" id="date" name="date">
+                <input type="date" id="date" name="date" value="{{ old('date') }}">
             </label>
             @error('date')
                 <p>{{ $message }}</p>
@@ -22,7 +22,7 @@
         </div>
         <div>
             <label for="category">カテゴリー
-                <input type="text" id="category" name="category">
+                <input type="text" id="category" name="category" value="{{ old('category') }}">
             </label>
             @error('category')
                 <p>{{ $message }}</p>
@@ -30,10 +30,12 @@
         </div>
         <div>
             <label for="income">収入
-                <input type="radio" id="income" name="type" value="income">
+                <input type="radio" id="income" name="type"
+                    value="income" {{ old('type') === 'income' ? 'checked' : '' }}>
             </label>
             <label for="income">支出
-                <input type="radio" id="income" name="type" value="expense" >
+                <input type="radio" id="income" name="type"
+                    value="expense" {{ old('type') === 'expense' ? 'checked' : '' }}>
             </label>
             @error('type')
                 <p>{{ $message }}</p>
@@ -41,7 +43,7 @@
         </div>
         <div>
             <label for="amount">金額
-                <input type="text" id="amount" name="amount">
+                <input type="text" id="amount" name="amount" value="{{ old('amount') }}">
             </label>
             @error('amount')
                 <p>{{ $message }}</p>
