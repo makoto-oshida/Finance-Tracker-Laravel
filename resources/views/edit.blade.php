@@ -13,7 +13,7 @@
         @method('PUT')
         <div>
             <label for="date">日付
-                <input type="date" id="date" name="date" value="{{ $transaction->date }}">
+                <input type="date" id="date" name="date" value="{{ old('date', $transaction->date) }}">
             </label>
             @error('date')
                 <p>{{ $message }}</p>
@@ -21,7 +21,7 @@
         </div>
         <div>
             <label for="category">カテゴリー
-                <input type="text" id="category" name="category" value="{{ $transaction->category }}">
+                <input type="text" id="category" name="category" value="{{ old('category', $transaction->category) }}">
             </label>
             @error('category')
                 <p>{{ $message }}</p>
@@ -29,10 +29,10 @@
         </div>
         <div>
             <label for="income">収入
-                <input type="radio" id="income" name="type"  value="income" {{ $transaction->type === 'income' ? 'checked' : ''}} >
+                <input type="radio" id="income" name="type"  value="income" {{ old('type', $transaction->type ) === 'income' ? 'checked' : ''}} >
             </label>
-            <label for="income">支出
-                <input type="radio" id="expense" name="type" value="expense" {{ $transaction->type === 'expense' ? 'checked' : ''}} >
+            <label for="expense">支出
+                <input type="radio" id="expense" name="type" value="expense" {{ old('type', $transaction->type ) === 'expense' ? 'checked' : ''}} >
             </label>
             @error('type')
                 <p>{{ $message }}</p>
@@ -40,7 +40,7 @@
         </div>
         <div>
             <label for="amount">金額
-                <input type="text" id="amount" name="amount" value="{{ $transaction->amount }}">
+                <input type="text" id="amount" name="amount" value="{{ old('amount', $transaction->amount) }}">
             </label>
             @error('amount')
                 <p>{{ $message }}</p>
