@@ -13,7 +13,7 @@
     <main class="page">
         <div class="balance">
             <p class="total-income">収入&nbsp;{{ $total_income }}</p>
-            <p class="total-expense">支出&nbsp;{{ $total_expens }}</p>
+            <p class="total-expense">支出&nbsp;{{ $total_expense }}</p>
             <p class="total">合計&nbsp;{{ $total_balance }}</p>
         </div>
         <div class="month">
