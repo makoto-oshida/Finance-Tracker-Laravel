@@ -5,27 +5,40 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use PhpParser\Node\Expr\New_;
 
 class TransactionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $transactions = Transaction::all();
+        // 月別表示
+        $month = $request->input('month', now()->format('Y-m'));
+
+        $currentMonth = Carbon::parse($month);
+        $previousMonth = $currentMonth->copy()->subMonth()->format('Y-m');
+        $nextMonth = $currentMonth->copy()->addMonth()->format('Y-m');
+
+        $transactions = Transaction::query()
+            ->whereYear('date', $currentMonth->year)
+            ->whereMonth('date', $currentMonth->month)
+            ->get();
+
+        
         // 収入・支出・合計
         $total_balance = 0;
         $total_income = 0;
-        $total_expens = 0;
+        $total_expense = 0;
         foreach ($transactions as $t) {
             if ($t->type === 'income') {
                 $total_income += $t->amount;
             } else {
-                $total_expens += $t->amount;
+                $total_expense += $t->amount;
             }
         }
-        $total_balance = $total_income - $total_expens;
+        $total_balance = $total_income - $total_expense;
 
-        return view('index', compact('transactions', 'total_income', 'total_expens', 'total_balance'));
+        return view('index', compact('transactions', 'total_income', 'total_expense', 'total_balance', 'month', 'currentMonth', 'previousMonth', 'nextMonth'));
     }
     //登録画面
     public function create()
@@ -78,7 +91,7 @@ class TransactionController extends Controller
         return redirect()->route('transactions.index');
     }
 
-    public function destroy(Transaction $transaction ) 
+    public function destroy(Transaction $transaction)
     {
         $transaction->delete();
         return redirect()->route('transactions.index');
