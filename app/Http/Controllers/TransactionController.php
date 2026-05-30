@@ -5,12 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use PhpParser\Node\Expr\New_;
 
 class TransactionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $month = $request->input('month', now()->format('Y-m'));
+        
+        $currentMonth = Carbon::parse($month);
+        $previousMonth = $currentMonth->copy()->subMonths(1)->format('Y-m');
+        $nextMonth = $currentMonth->copy()->addMonth()->format('Y-m');
+
         $transactions = Transaction::all();
         // 収入・支出・合計
         $total_balance = 0;
@@ -25,7 +32,7 @@ class TransactionController extends Controller
         }
         $total_balance = $total_income - $total_expens;
 
-        return view('index', compact('transactions', 'total_income', 'total_expens', 'total_balance'));
+        return view('index', compact('transactions', 'total_income', 'total_expens', 'total_balance', 'month','currentMonth', 'previousMonth', 'nextMonth' ));
     }
     //登録画面
     public function create()
