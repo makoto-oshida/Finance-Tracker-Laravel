@@ -8,5 +8,6 @@
 </head>
 <body>
   <h1>logintest</h1>
+  <a href="{{ route('register') }}">新規登録</a>
 </body>
 </html>

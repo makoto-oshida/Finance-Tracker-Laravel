@@ -11,4 +11,5 @@ Route::get('/transactions', function () {
 });
 Route::resource('transactions', TransactionController::class)->except(['index']);
 // ログイン
-Route::get('/login', [LoginController::class,'showLogin']);
+Route::get('/login', [LoginController::class,'showLogin'])->name('login');
+Route::get('/register', [LoginController::class,'register'])->name('register');

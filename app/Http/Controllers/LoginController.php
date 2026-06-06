@@ -7,7 +7,12 @@ use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
-    public function  showLogin() {
+    // ログイン画面
+    public function showLogin() {
         return view('login');
+    }
+    // 登録画面
+    public function showRegister() {
+        return view('register');
     }
 }
