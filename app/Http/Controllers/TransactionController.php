@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Expr\New_;
 
 class TransactionController extends Controller
@@ -20,11 +21,12 @@ class TransactionController extends Controller
         $nextMonth = $currentMonth->copy()->addMonth()->format('Y-m');
 
         $transactions = Transaction::query()
+            ->where('user_id', Auth::id())
             ->whereYear('date', $currentMonth->year)
             ->whereMonth('date', $currentMonth->month)
             ->get();
 
-        
+
         // 収入・支出・合計
         $total_balance = 0;
         $total_income = 0;
@@ -61,19 +63,25 @@ class TransactionController extends Controller
             'category' => $request->category,
             'type' => $request->type,
             'amount' => $request->amount,
+            'user_id' => Auth::id(),
         ]);
         return redirect()->route('transactions.index');
     }
     //編集画面
     public function edit(Transaction $transaction)
     {
+        if ($transaction->user_id !== Auth::id()) {
+            abort(403);
+        }
         return view('edit', compact('transaction'));
     }
 
     //編集処理
     public function update(Request $request, Transaction $transaction)
     {
-
+        if ($transaction->user_id !== Auth::id()) {
+            abort(403);
+        }
         $request->validate([
             'date' => 'required',
             'category' => 'required|max:50',
@@ -93,6 +101,9 @@ class TransactionController extends Controller
 
     public function destroy(Transaction $transaction)
     {
+        if ($transaction->user_id !== Auth::id()) {
+            abort(403);
+        }
         $transaction->delete();
         return redirect()->route('transactions.index');
     }
