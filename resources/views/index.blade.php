@@ -11,13 +11,21 @@
 
 <body>
     <main class="page">
+        <form method="POST" action="{{ route('logout') }}">
+             @csrf
+            <div class="logout">
+                <button type="submit">ログアウト</button>
+            </div>
+        </form>
+
         <div class="balance">
             <p class="total-income">収入&nbsp;{{ $total_income }}</p>
             <p class="total-expense">支出&nbsp;{{ $total_expense }}</p>
             <p class="total">合計&nbsp;{{ $total_balance }}</p>
         </div>
         <div class="month">
-            <a class= "button previousMonth-button" href="{{ route('transactions.index', ['month' => $previousMonth]) }}">前月</a>
+            <a class= "button previousMonth-button"
+                href="{{ route('transactions.index', ['month' => $previousMonth]) }}">前月</a>
             <span class="current-month">{{ $month }}</span>
             <a class= "button nextMonth-button" href="{{ route('transactions.index', ['month' => $nextMonth]) }}">次月</a>
         </div>

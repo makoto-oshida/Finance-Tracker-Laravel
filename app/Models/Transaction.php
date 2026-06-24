@@ -7,10 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     protected $fillable = [
-    'date',
-    'category',
-    'type',
-    'amount',
-    'memo',
-];
+        'date',
+        'category',
+        'type',
+        'amount',
+        'memo',
+        'user_id'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
