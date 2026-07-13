@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <h1>register test</h1>
+    <h1>ユーザー登録</h1>
 
     <form method="post" action="{{ route('register.store') }}">
         @csrf

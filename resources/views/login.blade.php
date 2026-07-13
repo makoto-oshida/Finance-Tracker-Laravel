@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <h1>logintest</h1>
+    <h1>ログイン</h1>
     @if (session('success'))
         <p class="success-message">
             {{ session('success') }}

@@ -9,6 +9,7 @@
 </head>
 
 <body>
+    <h1>編集</h1>
     <main class="page form-page">
         <form class="transaction-form" method="POST" action="{{ route('transactions.update', $transaction) }}">
             @csrf

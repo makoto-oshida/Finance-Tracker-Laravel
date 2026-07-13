@@ -10,6 +10,7 @@
 </head>
 
 <body>
+    <h1>作成</h1>
     <main class="page form-page">
         <form class="transaction-form" method="POST" action="{{ route('transactions.store') }}">
             @csrf

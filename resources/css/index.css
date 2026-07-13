@@ -139,6 +139,13 @@ button[type="submit"]:hover {
 }
 
 /* create */
+/* edit */
+h1 {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 0px;
+}
 .form-page {
     display: flex;
     flex-direction: column;
