@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css'])
+    <title>create</title>
 </head>
 
 <body>
+    <h1>作成</h1>
     <main class="page form-page">
         <form class="transaction-form" method="POST" action="{{ route('transactions.store') }}">
             @csrf
@@ -32,12 +32,12 @@
             </div>
             <div class="form-field">
                 <label for="income">収入
-                    <input type="radio" id="income" name="type"
-                        value="income" {{ old('type') === 'income' ? 'checked' : '' }}>
+                    <input type="radio" id="income" name="type" value="income"
+                        {{ old('type') === 'income' ? 'checked' : '' }}>
                 </label>
                 <label for="expense">支出
-                    <input type="radio" id="expense" name="type"
-                        value="expense" {{ old('type') === 'expense' ? 'checked' : '' }}>
+                    <input type="radio" id="expense" name="type" value="expense"
+                        {{ old('type') === 'expense' ? 'checked' : '' }}>
                 </label>
                 @error('type')
                     <p class="error-message">{{ $message }}</p>

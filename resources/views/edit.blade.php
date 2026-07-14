@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css'])
     <title>edit</title>
 </head>
 
 <body>
+    <h1>編集</h1>
     <main class="page form-page">
         <form class="transaction-form" method="POST" action="{{ route('transactions.update', $transaction) }}">
             @csrf
