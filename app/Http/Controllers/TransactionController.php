@@ -75,7 +75,6 @@ class TransactionController extends Controller
         }
         return view('edit', compact('transaction'));
     }
-
     //編集処理
     public function update(Request $request, Transaction $transaction)
     {
