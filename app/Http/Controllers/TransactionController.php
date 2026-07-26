@@ -81,19 +81,20 @@ class TransactionController extends Controller
         if ($transaction->user_id !== Auth::id()) {
             abort(403);
         }
-        $request->validate([
+
+        $validated = $request->validate([
             'date' => 'required',
             'category' => 'required|max:50',
             'type' => 'required|in:income,expense',
             'amount' => 'required|integer|min:1',
         ]);
-
-        $transaction->date = $request->date;
-        $transaction->category = $request->category;
-        $transaction->type = $request->type;
-        $transaction->amount = $request->amount;
-
-        $transaction->save();
+        
+        $transaction->update([
+            'date' => $validated['date'],
+            'category' => $validated['category'],
+            'type' => $validated['type'],
+            'amount' => $validated['amount'],
+        ]);
 
         return redirect()->route('transactions.index');
     }
