@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,20 +24,15 @@ class LoginController extends Controller
             'name' => 'required|string',
             'password' => 'required|string'
         ]);
-        //取得
-        $user = User::where('name', $validated['name'])->first();
-        //認証確認
-        if (!$user || !Hash::check($validated['password'], $user->password)) {
-            return back()->withErrors([
-                'name' => 'IDまたはパスワードが違います。'
-            ]);
+
+        if (Auth::attempt($validated)) {
+            $request->session()->regenerate();
+
+            return redirect()->route('transactions.index');
         }
-        //認証成功
-        Auth::login($user);
-
-        $request->session()->regenerate();
-
-        return redirect()->route('transactions.index');
+        return back()->withErrors([
+            'name' => 'IDまたはパスワードが違います',
+        ]);
     }
     // ログアウト処理
     public function logout(Request $request)
