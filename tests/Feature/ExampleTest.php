@@ -6,6 +6,7 @@ use App\Models\Transaction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use App\Models\User;
+use GuzzleHttp\Promise\Create;
 
 class ExampleTest extends TestCase
 {
@@ -100,7 +101,7 @@ class ExampleTest extends TestCase
         $this->assertDatabaseHas('transactions', ['category' => 'test']);
     }
     // 取引編集画面が表示される
-    public function test_authenticated_user_can_see_edit_transaction_form(): void
+    public function test_authenticated_user_can_see_transaction_edit_form(): void
     {
         $user = User::factory()->create();
         $transaction = Transaction::factory()->create(['user_id' => $user->id]);
@@ -110,8 +111,8 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
-    // 取引を編集できる
-    public function test_authenticated_user_can_edit_transaction(): void
+    // 取引を更新できる
+    public function test_authenticated_user_can_update_transaction(): void
     {
         $date = now()->format('Y-m-d');
         $user = User::factory()->create();
@@ -128,8 +129,8 @@ class ExampleTest extends TestCase
         $response->assertRedirect(route('transactions.index'));
         $this->assertDatabaseHas('transactions', ['category' => 'afterEdit']);
     }
-    // 他人の取引は編集できない
-    public function test_authenticated_user_cannot_access_other_users_transaction_edit(): void
+    // 他人の取引編集画面は表示できない
+    public function test_authenticated_user_cannot_access_other_users_transaction_edit_form(): void
     {
         $user = User::factory()->create();
         $userOther = User::factory()->create();
@@ -139,6 +140,36 @@ class ExampleTest extends TestCase
         $response = $this->get(route('transactions.edit', [$transactionOther]));
 
         $response->assertStatus(403);
+    }
+    // 他人の取引を更新できない
+    public function test_authenticated_user_cannot_update_other_users_transaction(): void
+    {
+        $date = now()->format('Y-m-d');
+        $user = User::factory()->create();
+        $userOther = User::factory()->create();
+        $transactionOther = Transaction::factory()->create([
+            'user_id' => $userOther->id,
+            'date' => $date,
+            'category' => 'beforeEdit',
+            'type' => 'income',
+            'amount' => 200000,]);
+        
+        $response = $this->actingAs($user)->put(route('transactions.update',$transactionOther),[
+            'user_id' => $user->id,
+            'date' => $date,
+            'category' => 'afterEdit',
+            'type' => 'income',
+            'amount' => 200000,
+        ]);
+
+        $response->assertForbidden();
+
+        $this->assertDatabaseHas('transactions', [
+            'user_id' => $userOther->id,
+            'date' => $date,
+            'category' => 'beforeEdit',
+            'type' => 'income',
+            'amount' => 200000,]);
     }
 
     // 取引を削除できる
