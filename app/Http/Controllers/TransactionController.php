@@ -68,9 +68,9 @@ class TransactionController extends Controller
         return redirect()->route('transactions.index');
     }
     //編集画面
-    public function edit(Transaction $transaction)
+    public function edit(Transaction $transaction, Request $request)
     {
-        if ($transaction->user_id !== Auth::id()) {
+        if($request->user()->cannot('update', $transaction)) {
             abort(403);
         }
         return view('edit', compact('transaction'));
@@ -78,7 +78,7 @@ class TransactionController extends Controller
     //編集処理
     public function update(Request $request, Transaction $transaction)
     {
-        if ($transaction->user_id !== Auth::id()) {
+         if ($request->user()->cannot('update', $transaction)) {
             abort(403);
         }
 
