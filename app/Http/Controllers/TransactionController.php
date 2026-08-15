@@ -98,10 +98,10 @@ class TransactionController extends Controller
 
         return redirect()->route('transactions.index');
     }
-
-    public function destroy(Transaction $transaction)
+    // 削除処理
+    public function destroy(Request $request,Transaction $transaction)
     {
-        if ($transaction->user_id !== Auth::id()) {
+        if($request->user()->cannot('delete', $transaction)) {
             abort(403);
         }
         $transaction->delete();
