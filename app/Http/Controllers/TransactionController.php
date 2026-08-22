@@ -68,9 +68,9 @@ class TransactionController extends Controller
         return redirect()->route('transactions.index');
     }
     //編集画面
-    public function edit(Transaction $transaction)
+    public function edit(Transaction $transaction, Request $request)
     {
-        if ($transaction->user_id !== Auth::id()) {
+        if($request->user()->cannot('update', $transaction)) {
             abort(403);
         }
         return view('edit', compact('transaction'));
@@ -78,29 +78,30 @@ class TransactionController extends Controller
     //編集処理
     public function update(Request $request, Transaction $transaction)
     {
-        if ($transaction->user_id !== Auth::id()) {
+         if ($request->user()->cannot('update', $transaction)) {
             abort(403);
         }
-        $request->validate([
+
+        $validated = $request->validate([
             'date' => 'required',
             'category' => 'required|max:50',
             'type' => 'required|in:income,expense',
             'amount' => 'required|integer|min:1',
         ]);
-
-        $transaction->date = $request->date;
-        $transaction->category = $request->category;
-        $transaction->type = $request->type;
-        $transaction->amount = $request->amount;
-
-        $transaction->save();
+        
+        $transaction->update([
+            'date' => $validated['date'],
+            'category' => $validated['category'],
+            'type' => $validated['type'],
+            'amount' => $validated['amount'],
+        ]);
 
         return redirect()->route('transactions.index');
     }
-
-    public function destroy(Transaction $transaction)
+    // 削除処理
+    public function destroy(Request $request,Transaction $transaction)
     {
-        if ($transaction->user_id !== Auth::id()) {
+        if($request->user()->cannot('delete', $transaction)) {
             abort(403);
         }
         $transaction->delete();
