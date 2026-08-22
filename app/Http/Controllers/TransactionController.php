@@ -45,7 +45,7 @@ class TransactionController extends Controller
     //登録画面
     public function create()
     {
-
+        return 'test';
         return view('create');
     }
     //登録処理
